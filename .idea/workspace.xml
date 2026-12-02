@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="85bbdd4f-ce0b-4993-a16d-71d6617e8356" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/03_CIFAR_10_wide_resnet28_vs_resnext29_dual_branch28.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/03_CIFAR_10_wide_resnet28_vs_resnext29_dual_branch28.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -151,8 +152,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-PY-262.10968.92" />
-        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-PY-262.12573.60" />
+        <option value="bundled-python-sdk-9f075b01ec1b-5c0e4880bfa8-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.12573.60" />
       </set>
     </attachedChunks>
   </component>
@@ -177,7 +178,16 @@
       <workItem from="1794809925245" duration="4487000" />
       <workItem from="1794842353996" duration="14000" />
       <workItem from="1794849096540" duration="2432000" />
-      <workItem from="1794925392584" duration="5548000" />
+      <workItem from="1794925392584" duration="6920000" />
+      <workItem from="1795612911107" duration="2558000" />
+      <workItem from="1795771194786" duration="881000" />
+      <workItem from="1795841313918" duration="1000" />
+      <workItem from="1795919443317" duration="599000" />
+      <workItem from="1795920408943" duration="59000" />
+      <workItem from="1795956531475" duration="540000" />
+      <workItem from="1795957643854" duration="2324000" />
+      <workItem from="1796045929537" duration="703000" />
+      <workItem from="1796230452656" duration="621000" />
     </task>
     <servers />
   </component>
