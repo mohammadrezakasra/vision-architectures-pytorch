@@ -110,7 +110,7 @@ class IncepNexSe(nn.Module):
         return out
 
 
-class KasraNet_V2_IncepNeXt_SE(nn.Module):
+class KasraNet_V2_IncepNeXt_SE_FC3(nn.Module):
     def __init__(self,in_channels,num_class,num_layers,cardinality = 16 , wide_factor = 2):
         super().__init__()
         num_block = (num_layers - 4) // 6
