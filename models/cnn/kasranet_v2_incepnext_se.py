@@ -78,18 +78,12 @@ class IncepNexSe(nn.Module):
             nn.Flatten(),
             nn.Linear(
                 out_channel,
-                out_channel//2
+                out_channel//16
             ),
             nn.ReLU(),
 
             nn.Linear(
-                out_channel//2,
-                out_channel//2
-            ),
-            nn.ReLU(),
-
-            nn.Linear(
-                out_channel//2,
+                out_channel//16,
                 out_channel
             ),
             nn.Sigmoid()
