@@ -43,16 +43,16 @@
 
 | Model | Module | Family | Key Features | Params | FLOPs | Best Test Acc |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| **`KasraNet-V1-IncepNeXt`** | `kasranet_v1_incepnext.py` | Custom Hybrid | Multi-scale branches (`1×1`, `3×3`, `5×5`) + grouped conv (`C=16`) | `1.06M` | `315.33M` | **95.27%** *(CIFAR-10)* |
-| **`KasraNet-V2-IncepNeXt-SE` (r=16)** | `kasranet_v2_incepnext_se.py` | Custom Hybrid + SE | V1 + standard Squeeze-and-Excitation gate (`r=16`) | `1.10M` | `316.34M` | **95.15%** *(CIFAR-10)* |
-| **`KasraNet-V2-IncepNeXt-SE` (3-layer, ablation)** | `kasranet_v2_incepnext_se_fc3.py` | Custom Hybrid + SE | V1 + non-standard 3-layer SE gate (`C→C/2→C/2→C`) | `1.49M` | `317.11M` | **95.16%** *(CIFAR-10)* |
-| **`ResNeXt-29`** | `resnext_29.py` | Residual / Grouped | Aggregated residual transformations (`depth=29, C=2`) | `1.42M` | `433.77M` | **95.15%** *(CIFAR-10)* |
-| **`WideResNet-28-2`** | `wide_resnet_28.py` | Wide Residual | Dense $3\times3$ convolutions, doubled channel width | `1.47M` | `432.52M` | **94.45%** *(CIFAR-10)* |
-| **`DualBranchResNet-28`** | `dual_branch_resnet_28.py` | Lightweight Multi-Path | Parallel two-branch residual topology | `0.74M` | `222.37M` | **94.34%** *(CIFAR-10)* |
-| **`VGG-16` (Light Head)** | `vgg_16_classic.py` | Deep Homogeneous | Stacked $3\times3$ filters + funnel classifier for $32\times32$ | — | — | **89.30%** *(CIFAR-10)* |
-| **`VGG-10` (Large Kernels)** | `custom_vgg_10.py` | Custom Shallow | Large early filters ($11\times11$, $7\times7$, $5\times5$) | — | — | **84.79%** *(CIFAR-10)* |
-| **`LeNet-5 Classic`** | `lenet5_classic.py` | Classical CNN | Explicit pooling / subsampling | — | — | **98.84%** *(MNIST)* |
-| **`LeNet-5 Modern`** | `lenet5_modern.py` | Strided CNN | Learnable strided convolutions replacing pooling | — | — | **98.68%** *(MNIST)* |
+| **`KasraNet-V1-IncepNeXt`** | `model_05_kasranet_v1_incepnext.py` | Custom Hybrid | Multi-scale branches (`1×1`, `3×3`, `5×5`) + grouped conv (`C=16`) | `1.06M` | `315.33M` | **95.27%** *(CIFAR-10)* |
+| **`KasraNet-V2-IncepNeXt-SE` (r=16)** | `model_09_kasranet_v2_incepnext_se.py` | Custom Hybrid + SE | V1 + standard Squeeze-and-Excitation gate (`r=16`) | `1.10M` | `316.34M` | **95.15%** *(CIFAR-10)* |
+| **`KasraNet-V2-IncepNeXt-SE` (3-layer, ablation)** | `model_10_kasranet_v2_incepnext_se_fc3.py` | Custom Hybrid + SE | V1 + non-standard 3-layer SE gate (`C→C/2→C/2→C`) | `1.49M` | `317.11M` | **95.16%** *(CIFAR-10)* |
+| **`ResNeXt-29`** | `model_07_resnext_29.py` | Residual / Grouped | Aggregated residual transformations (`depth=29, C=2`) | `1.42M` | `433.77M` | **95.15%** *(CIFAR-10)* |
+| **`WideResNet-28-2`** | `model_06_wide_resnet_28.py` | Wide Residual | Dense $3\times3$ convolutions, doubled channel width | `1.47M` | `432.52M` | **94.45%** *(CIFAR-10)* |
+| **`DualBranchResNet-28`** | `model_08_dual_branch_resnet_28.py` | Lightweight Multi-Path | Parallel two-branch residual topology | `0.74M` | `222.37M` | **94.34%** *(CIFAR-10)* |
+| **`VGG-16` (Light Head)** | `model_03_vgg_16_classic.py` | Deep Homogeneous | Stacked $3\times3$ filters + funnel classifier for $32\times32$ | — | — | **89.30%** *(CIFAR-10)* |
+| **`VGG-10` (Large Kernels)** | `model_04_custom_vgg_10.py` | Custom Shallow | Large early filters ($11\times11$, $7\times7$, $5\times5$) | — | — | **84.79%** *(CIFAR-10)* |
+| **`LeNet-5 Classic`** | `model_01_lenet5_classic.py` | Classical CNN | Explicit pooling / subsampling | — | — | **98.84%** *(MNIST)* |
+| **`LeNet-5 Modern`** | `model_02_lenet5_modern.py` | Strided CNN | Learnable strided convolutions replacing pooling | — | — | **98.68%** *(MNIST)* |
 
 > **Note on SE variants:** Both V2 rows are single-seed runs. Differences under about 0.3% are within run-to-run noise. The SE gate did not produce a measurable accuracy gain over V1.
 
@@ -149,16 +149,16 @@ pip install torch torchvision thop pandas scikit-learn
 
 | مدل | فایل | خانواده | ویژگی کلیدی | پارامترها | FLOPs | بهترین دقت تست |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| **`KasraNet-V1-IncepNeXt`** | `kasranet_v1_incepnext.py` | ترکیبی اختصاصی | شاخه‌های چندمقیاسی + کانولوشن گروهی (`C=16`) | `1.06M` | `315.33M` | **95.27%** *(CIFAR-10)* |
-| **`KasraNet-V2-IncepNeXt-SE` (r=16)** | `kasranet_v2_incepnext_se.py` | ترکیبی + SE | V1 با گیت استاندارد SE (`r=16`) | `1.10M` | `316.34M` | **95.15%** *(CIFAR-10)* |
-| **`KasraNet-V2-IncepNeXt-SE` (۳ لایه، آزمایشی)** | `kasranet_v2_incepnext_se_fc3.py` | ترکیبی + SE | V1 با گیت SE غیراستاندارد (`C→C/2→C/2→C`) | `1.49M` | `317.11M` | **95.16%** *(CIFAR-10)* |
-| **`ResNeXt-29`** | `resnext_29.py` | باقیمانده / گروهی | تبدیل‌های باقیمانده گروهی (`depth=29, C=2`) | `1.42M` | `433.77M` | **95.15%** *(CIFAR-10)* |
-| **`WideResNet-28-2`** | `wide_resnet_28.py` | باقیمانده عریض | کانولوشن‌های $3\times3$ با دو برابر عرض کانال | `1.47M` | `432.52M` | **94.45%** *(CIFAR-10)* |
-| **`DualBranchResNet-28`** | `dual_branch_resnet_28.py` | چندمسیره سبک | دو شاخه موازی با تمرکز بر سرعت | `0.74M` | `222.37M` | **94.34%** *(CIFAR-10)* |
-| **`VGG-16` (سر سبک)** | `vgg_16_classic.py` | عمیق همگن | پشته $3\times3$ + طبقه‌بند قیفی برای $32\times32$ | — | — | **89.30%** *(CIFAR-10)* |
-| **`VGG-10` (هسته بزرگ)** | `custom_vgg_10.py` | کم‌عمق اختصاصی | فیلترهای بزرگ ($11\times11$، $7\times7$، $5\times5$) | — | — | **84.79%** *(CIFAR-10)* |
-| **`LeNet-5 Classic`** | `lenet5_classic.py` | کلاسیک | کاهش ابعاد با `Pooling` | — | — | **98.84%** *(MNIST)* |
-| **`LeNet-5 Modern`** | `lenet5_modern.py` | کانولوشن گام‌دار | جایگزینی Pooling با کانولوشن گام‌دار | — | — | **98.68%** *(MNIST)* |
+| **`KasraNet-V1-IncepNeXt`** | `model_05_kasranet_v1_incepnext.py` | ترکیبی اختصاصی | شاخه‌های چندمقیاسی + کانولوشن گروهی (`C=16`) | `1.06M` | `315.33M` | **95.27%** *(CIFAR-10)* |
+| **`KasraNet-V2-IncepNeXt-SE` (r=16)** | `model_09_kasranet_v2_incepnext_se.py` | ترکیبی + SE | V1 با گیت استاندارد SE (`r=16`) | `1.10M` | `316.34M` | **95.15%** *(CIFAR-10)* |
+| **`KasraNet-V2-IncepNeXt-SE` (۳ لایه، آزمایشی)** | `model_10_kasranet_v2_incepnext_se_fc3.py` | ترکیبی + SE | V1 با گیت SE غیراستاندارد (`C→C/2→C/2→C`) | `1.49M` | `317.11M` | **95.16%** *(CIFAR-10)* |
+| **`ResNeXt-29`** | `model_07_resnext_29.py` | باقیمانده / گروهی | تبدیل‌های باقیمانده گروهی (`depth=29, C=2`) | `1.42M` | `433.77M` | **95.15%** *(CIFAR-10)* |
+| **`WideResNet-28-2`** | `model_06_wide_resnet_28.py` | باقیمانده عریض | کانولوشن‌های $3\times3$ با دو برابر عرض کانال | `1.47M` | `432.52M` | **94.45%** *(CIFAR-10)* |
+| **`DualBranchResNet-28`** | `model_08_dual_branch_resnet_28.py` | چندمسیره سبک | دو شاخه موازی با تمرکز بر سرعت | `0.74M` | `222.37M` | **94.34%** *(CIFAR-10)* |
+| **`VGG-16` (سر سبک)** | `model_03_vgg_16_classic.py` | عمیق همگن | پشته $3\times3$ + طبقه‌بند قیفی برای $32\times32$ | — | — | **89.30%** *(CIFAR-10)* |
+| **`VGG-10` (هسته بزرگ)** | `model_04_custom_vgg_10.py` | کم‌عمق اختصاصی | فیلترهای بزرگ ($11\times11$، $7\times7$، $5\times5$) | — | — | **84.79%** *(CIFAR-10)* |
+| **`LeNet-5 Classic`** | `model_01_lenet5_classic.py` | کلاسیک | کاهش ابعاد با `Pooling` | — | — | **98.84%** *(MNIST)* |
+| **`LeNet-5 Modern`** | `model_02_lenet5_modern.py` | کانولوشن گام‌دار | جایگزینی Pooling با کانولوشن گام‌دار | — | — | **98.68%** *(MNIST)* |
 
 > **یادداشت درباره نسخه‌های SE:** هر دو ردیف V2 با یک seed اجرا شده‌اند. اختلاف کمتر از حدود ۰.۳٪ در حد نویز است. گیت SE بهبود قابل اندازه‌گیری نسبت به V1 نداد.
 
