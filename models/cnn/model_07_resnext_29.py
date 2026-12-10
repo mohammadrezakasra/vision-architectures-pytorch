@@ -98,18 +98,21 @@ class ResNextBaseBlock(nn.Module):
 
 
 class ResNext29(nn.Module):
-    def __init__(self,in_channels,num_classes,depth ,cardinality = 2):
+    def __init__(self, in_channels, num_classes, depth, cardinality=2, wide_factor=2):
         super().__init__()
-        num_block = (depth - 2) //9
-        self.conv1 = nn.Conv2d(in_channels,16,kernel_size=3,padding=1,bias=False)
+        num_block = (depth - 2) // 9
+        w = wide_factor
 
-        self.stage1 = self._make_layer(ResNextBaseBlock,16,32,64,1,cardinality,num_block)
-        self.stage2 = self._make_layer(ResNextBaseBlock,32,64,128,2,cardinality,num_block)
-        self.stage3 = self._make_layer(ResNextBaseBlock,64,128,256,2,cardinality,num_block)
-        self.bn1 = nn.BatchNorm2d(128)
+        self.conv1 = nn.Conv2d(in_channels, 8*w, kernel_size=3, padding=1, bias=False)
+
+        self.stage1 = self._make_layer(ResNextBaseBlock, 8*w, 16*w, 32*w, 1, cardinality, num_block)
+        self.stage2 = self._make_layer(ResNextBaseBlock, 16*w, 32*w, 64*w, 2, cardinality, num_block)
+        self.stage3 = self._make_layer(ResNextBaseBlock, 32*w, 64*w, 128*w, 2, cardinality, num_block)
+
+        self.bn1 = nn.BatchNorm2d(64*w)
         self.relu = nn.ReLU()
-        self.avgpool = nn.AdaptiveAvgPool2d((1,1))
-        self.fc = nn.Linear(128,num_classes)
+        self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
+        self.fc = nn.Linear(64*w, num_classes)
 
 
 
