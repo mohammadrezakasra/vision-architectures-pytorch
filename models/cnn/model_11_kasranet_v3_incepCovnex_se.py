@@ -1,5 +1,22 @@
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
+
+
+class LayerNorm2d(nn.Module):
+    """LayerNorm روی بُعد کانال، برای هر پیکسل جداگانه (مثل ConvNeXt)."""
+    def __init__(self, num_channels, eps=1e-6):
+        super().__init__()
+        self.num_channels = num_channels
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(num_channels))
+        self.bias = nn.Parameter(torch.zeros(num_channels))
+
+    def forward(self, x):                        # x: (B, C, H, W)
+        x = x.permute(0, 2, 3, 1)                # (B, H, W, C)
+        x = F.layer_norm(x, (self.num_channels,), self.weight, self.bias, self.eps)
+        return x.permute(0, 3, 1, 2)             # (B, C, H, W)
+
 
 class IncepNexSe(nn.Module):
     def __init__(self,in_channel,out_channel,stride=1,cardinality = 16):
@@ -8,7 +25,7 @@ class IncepNexSe(nn.Module):
         assert out_channel % cardinality == 0, f"out_channel ({out_channel}) must be divisible by cardinality ({cardinality})"
 
         self.preact  = nn.Sequential(
-            nn.GroupNorm(1,in_channel),
+            LayerNorm2d(in_channel),
             nn.GELU()
         )
 
@@ -48,7 +65,8 @@ class IncepNexSe(nn.Module):
         )
 
         self.feature_mixer = nn.Sequential(
-            nn.GroupNorm(1,out_channel),
+            LayerNorm2d(out_channel),
+            nn.GELU(),
             nn.Conv2d(
                 out_channel,
                 out_channel,
@@ -121,7 +139,7 @@ class kasranet_v3_incepCovnex_se(nn.Module):
         self.relu = nn.GELU()
 
         self.avgpool = nn.AdaptiveAvgPool2d((1,1))
-        self.fc = nn.Linear(c4,num_class)
+        self.fc = LayerNorm2d(num_class)
 
 
 
